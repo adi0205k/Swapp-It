@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Share Your Skill - Swapp-It</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Lenis Smooth Scroll -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@studio-freight/lenis@1.0.27/dist/lenis.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="index.html">
+          <i class="fas fa-exchange-alt me-2"></i>Swapp-It
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browse.html">Browse Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="create-listing.html"
+                >Share Your Skill</a
+              >
+            </li>
+          </ul>
+
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">Share Your Skill</h1>
+            <p class="lead">
+              Help others learn by sharing your knowledge and expertise
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create Skill Form -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                  <i class="fas fa-chalkboard-teacher me-2"></i>Share Your Skill
+                </h3>
+              </div>
+              <div class="card-body p-4">
+                <form id="createSkillForm">
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="mb-3">
+                        <label for="title" class="form-label"
+                          >Skill Title *</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="title"
+                          name="title"
+                          placeholder="e.g., Web Development, Guitar Lessons, French Language"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="mb-3">
+                        <label for="category" class="form-label"
+                          >Category *</label
+                        >
+                        <select
+                          class="form-select"
+                          id="category"
+                          name="category"
+                          required
+                        >
+                          <option value="">Select Category</option>
+                          <option value="Technology">Technology</option>
+                          <option value="Arts & Crafts">Arts & Crafts</option>
+                          <option value="Music & Performance">
+                            Music & Performance
+                          </option>
+                          <option value="Languages">Languages</option>
+                          <option value="Cooking & Food">Cooking & Food</option>
+                          <option value="Sports & Fitness">
+                            Sports & Fitness
+                          </option>
+                          <option value="Business & Finance">
+                            Business & Finance
+                          </option>
+                          <option value="Health & Wellness">
+                            Health & Wellness
+                          </option>
+                          <option value="Academic Subjects">
+                            Academic Subjects
+                          </option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="description" class="form-label"
+                      >Description *</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="description"
+                      name="description"
+                      rows="4"
+                      placeholder="Describe what you'll teach, your teaching style, and what students can expect to learn..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="level" class="form-label"
+                          >Your Skill Level *</label
+                        >
+                        <select
+                          class="form-select"
+                          id="level"
+                          name="level"
+                          required
+                        >
+                          <option value="">Select Your Level</option>
+                          <option value="Beginner">
+                            Beginner (1-2 years experience)
+                          </option>
+                          <option value="Intermediate">
+                            Intermediate (3-5 years experience)
+                          </option>
+                          <option value="Advanced">
+                            Advanced (6-10 years experience)
+                          </option>
+                          <option value="Expert">
+                            Expert (10+ years experience)
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="location" class="form-label"
+                          >Location</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="location"
+                          name="location"
+                          placeholder="City, State"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="duration" class="form-label"
+                          >Session Duration</label
+                        >
+                        <select
+                          class="form-select"
+                          id="duration"
+                          name="duration"
+                        >
+                          <option value="">Flexible</option>
+                          <option value="30 minutes">30 minutes</option>
+                          <option value="1 hour">1 hour</option>
+                          <option value="2 hours">2 hours</option>
+                          <option value="Half day">Half day</option>
+                          <option value="Full day">Full day</option>
+                          <option value="Multiple sessions">
+                            Multiple sessions
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="availability" class="form-label"
+                          >Availability</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="availability"
+                          name="availability"
+                          placeholder="e.g., Weekends, Evenings, Flexible"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Teaching Mode Section -->
+                  <div class="mb-3">
+                    <label class="form-label">Teaching Mode *</label>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="teachingMode"
+                            id="inPerson"
+                            value="in-person"
+                            checked
+                          />
+                          <label class="form-check-label" for="inPerson">
+                            <i class="fas fa-user-friends me-2"></i>In-Person
+                            Only
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="teachingMode"
+                            id="online"
+                            value="online"
+                          />
+                          <label class="form-check-label" for="online">
+                            <i class="fas fa-video me-2"></i>Online Only
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="radio"
+                            name="teachingMode"
+                            id="both"
+                            value="both"
+                          />
+                          <label class="form-check-label" for="both">
+                            <i class="fas fa-globe me-2"></i>Both (In-Person &
+                            Online)
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Online Platform Section (initially hidden) -->
+                  <div
+                    class="mb-3"
+                    id="onlinePlatformSection"
+                    style="display: none"
+                  >
+                    <label for="onlinePlatform" class="form-label"
+                      >Online Platform</label
+                    >
+                    <select
+                      class="form-select"
+                      id="onlinePlatform"
+                      name="onlinePlatform"
+                    >
+                      <option value="">Select Platform</option>
+                      <option value="Zoom">Zoom</option>
+                      <option value="Google Meet">Google Meet</option>
+                      <option value="Microsoft Teams">Microsoft Teams</option>
+                      <option value="Skype">Skype</option>
+                      <option value="Discord">Discord</option>
+                      <option value="FaceTime">FaceTime</option>
+                      <option value="WhatsApp Video">WhatsApp Video</option>
+                      <option value="Other">
+                        Other (specify in description)
+                      </option>
+                    </select>
+                    <div class="form-text">
+                      Select the platform you prefer for online sessions
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="requirements" class="form-label"
+                      >What You're Looking For</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="requirements"
+                      name="requirements"
+                      rows="3"
+                      placeholder="What skill would you like to learn in exchange? Or are you just happy to help others?"
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="imageInput" class="form-label"
+                      >Profile/Portfolio Images</label
+                    >
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="imageInput"
+                      name="images"
+                      multiple
+                      accept="image/*"
+                    />
+                    <div class="form-text">
+                      Upload images that showcase your skill (certificates,
+                      portfolio, etc.). Maximum 5 images.
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <div id="imagePreview" class="d-flex flex-wrap gap-2">
+                      <!-- Image previews will be shown here -->
+                    </div>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="safetyAgreement"
+                      name="safetyAgreement"
+                      required
+                    />
+                    <label class="form-check-label" for="safetyAgreement">
+                      I agree to follow safety guidelines and meet only in
+                      public places *
+                    </label>
+                  </div>
+
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a
+                      href="browse.html"
+                      class="btn btn-outline-secondary me-md-2"
+                      >Cancel</a
+                    >
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-share me-2"></i>Share My Skill
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-4">
+              <h3 class="fw-bold">Safety Guidelines</h3>
+              <p class="text-muted">
+                Keep these tips in mind when teaching or learning
+              </p>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="fw-bold">Meet in Public</h6>
+                    <p class="text-muted mb-0">
+                      Always meet in public places like libraries, cafes, or
+                      community centers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-user-friends fa-2x text-primary"></i>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="fw-bold">Bring a Friend</h6>
+                    <p class="text-muted mb-0">
+                      When possible, bring a friend or let someone know where
+                      you're going.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-certificate fa-2x text-primary"></i>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="fw-bold">Verify Credentials</h6>
+                    <p class="text-muted mb-0">
+                      Ask for relevant certifications or portfolios when
+                      appropriate.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-heart fa-2x text-primary"></i>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <h6 class="fw-bold">Trust Your Instincts</h6>
+                    <p class="text-muted mb-0">
+                      If something doesn't feel right, don't hesitate to leave.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5" data-scroll-section>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Swapp-It</h5>
+            <p>
+              Building communities through skill sharing and knowledge exchange.
+            </p>
+            <div class="social-links">
+              <a href="#" class="text-light me-3"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://github.com/adi0205k"
+                target="_blank"
+                class="text-light me-3"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/adya_k_02/"
+                target="_blank"
+                class="text-light me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/aditya-kamble-553364331/   "
+                target="_blank"
+                class="text-light"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="browse.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Browse Skills</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Safety Guidelines</h5>
+            <ul class="list-unstyled">
+              <li>Always meet in public places</li>
+              <li>Bring a friend when possible</li>
+              <li>Verify credentials when needed</li>
+              <li>Trust your instincts</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="text-center">
+          <p>&copy; 2025 Swapp-It. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/create-listing.js"></script>
+    <script>
+      // Handle teaching mode radio buttons
+      document.addEventListener("DOMContentLoaded", function () {
+        const teachingModeRadios = document.querySelectorAll(
+          'input[name="teachingMode"]'
+        );
+        const onlinePlatformSection = document.getElementById(
+          "onlinePlatformSection"
+        );
+        const onlinePlatformSelect = document.getElementById("onlinePlatform");
+
+        teachingModeRadios.forEach((radio) => {
+          radio.addEventListener("change", function () {
+            if (this.value === "online" || this.value === "both") {
+              onlinePlatformSection.style.display = "block";
+              onlinePlatformSelect.required = true;
+            } else {
+              onlinePlatformSection.style.display = "none";
+              onlinePlatformSelect.required = false;
+              onlinePlatformSelect.value = "";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

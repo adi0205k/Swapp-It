@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Skills - Swapp-It</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Lenis Smooth Scroll -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@studio-freight/lenis@1.0.27/dist/lenis.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="index.html">
+          <i class="fas fa-exchange-alt me-2"></i>Swapp-It
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="browse.html">Browse Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="create-listing.html"
+                >Share Your Skill</a
+              >
+            </li>
+          </ul>
+
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">Browse Skills</h1>
+            <p class="lead">
+              Discover amazing skills being shared by our community members
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search and Filters Section -->
+    <section class="py-4 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <form id="searchForm" class="d-flex">
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control me-2"
+                placeholder="Search skills..."
+              />
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i>
+              </button>
+            </form>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select" id="categoryFilter">
+              <option value="">All Categories</option>
+              <option value="Technology">Technology</option>
+              <option value="Arts & Crafts">Arts & Crafts</option>
+              <option value="Music & Performance">Music & Performance</option>
+              <option value="Languages">Languages</option>
+              <option value="Cooking & Food">Cooking & Food</option>
+              <option value="Sports & Fitness">Sports & Fitness</option>
+              <option value="Business & Finance">Business & Finance</option>
+              <option value="Health & Wellness">Health & Wellness</option>
+              <option value="Academic Subjects">Academic Subjects</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select" id="levelFilter">
+              <option value="">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="fw-bold">Available Skills</h2>
+            <p class="text-muted" id="skillCount">Skills found</p>
+          </div>
+        </div>
+
+        <div class="row g-4" id="skillsGrid">
+          <!-- Skills will be loaded dynamically -->
+        </div>
+
+        <!-- No skills found message -->
+        <div id="noSkills" class="text-center py-5" style="display: none">
+          <i class="fas fa-search fa-3x text-muted mb-3"></i>
+          <h4 class="text-muted">No skills found</h4>
+          <p class="text-muted">
+            Try adjusting your search criteria or browse all categories.
+          </p>
+          <a href="create-listing.html" class="btn btn-primary"
+            >Share Your First Skill</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h3 class="fw-bold">Browse by Category</h3>
+          </div>
+        </div>
+
+        <div class="row g-3" id="categoriesGrid">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5" data-scroll-section>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Swapp-It</h5>
+            <p>
+              Building communities through skill sharing and knowledge exchange.
+            </p>
+            <div class="social-links">
+              <a href="#" class="text-light me-3"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://github.com/adi0205k"
+                target="_blank"
+                class="text-light me-3"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/adya_k_02/"
+                target="_blank"
+                class="text-light me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/aditya-kamble-553364331/   "
+                target="_blank"
+                class="text-light"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="browse.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Browse Skills</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-light"
+                  style="text-decoration: none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5 style="color: #0ea5e9">Safety Guidelines</h5>
+            <ul class="list-unstyled">
+              <li>Always meet in public places</li>
+              <li>Bring a friend when possible</li>
+              <li>Verify credentials when needed</li>
+              <li>Trust your instincts</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="text-center">
+          <p>&copy; 2025 Swapp-It. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/browse.js"></script>
+  </body>
+</html>
